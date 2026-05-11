@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Üyelik Paketleri</h1>
+</div>
+
+<div class="row">
+    {% for package in packages %}
+    <div class="col-md-4">
+        <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="my-0">{{ package.name }}</h4>
+            </div>
+            <div class="card-body text-center">
+                <h1 class="card-title pricing-card-title">{{ package.price }} ₺ <small class="text-muted fw-light">/ {{ package.duration_months }} ay</small></h1>
+                <p class="mt-3 mb-4">{{ package.description }}</p>
+                <button type="button" class="w-100 btn btn-lg btn-outline-primary" disabled>Aktif Paket</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

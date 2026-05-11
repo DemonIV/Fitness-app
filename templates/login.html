@@ -1,0 +1,106 @@
+{% extends 'public_base.html' %}
+
+{% block content %}
+<style>
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 80px);
+        padding: 40px;
+    }
+
+    .login-box {
+        background: #111827;
+        border: 1px solid #1f2937;
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        color: white;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .login-header p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .form-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .form-control {
+        background-color: #1f2937;
+        border: 1px solid #374151;
+        color: white;
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-control:focus {
+        background-color: #1f2937;
+        border-color: var(--accent-green);
+        color: white;
+        box-shadow: 0 0 0 0.25rem rgba(204, 255, 0, 0.1);
+    }
+
+    .btn-login-submit {
+        background-color: var(--accent-green);
+        color: black;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-login-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(204, 255, 0, 0.2);
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <div style="background: var(--accent-green); width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                <i class="fas fa-wave-square" style="color: black; font-size: 1.2rem;"></i>
+            </div>
+            <h2>Sisteme Giriş Yap</h2>
+            <p>Sadece yetkili personel giriş yapabilir.</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            <div>
+                <label class="form-label">Kullanıcı Adı</label>
+                <input type="text" name="username" class="form-control" placeholder="Örn: admin" required autofocus>
+            </div>
+            
+            <div>
+                <div class="d-flex justify-content-between">
+                    <label class="form-label">Şifre</label>
+                </div>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-login-submit">Giriş Yap</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

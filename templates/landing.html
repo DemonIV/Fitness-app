@@ -1,0 +1,398 @@
+{% extends 'public_base.html' %}
+
+{% block content %}
+<style>
+    .hero-section {
+        padding: 80px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .hero-content {
+        flex: 1;
+        max-width: 600px;
+    }
+
+    .badge-pill {
+        border: 1px solid var(--border-color);
+        padding: 5px 15px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+        background: rgba(255,255,255,0.02);
+    }
+
+    .badge-pill .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent-green);
+        border-radius: 50%;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    .hero-title .highlight {
+        background: linear-gradient(90deg, var(--accent-green), #42a5f5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 50px;
+    }
+
+    .btn-outline-custom {
+        border: 1px solid var(--border-color);
+        background: transparent;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .btn-outline-custom:hover {
+        background: rgba(255,255,255,0.05);
+        border-color: rgba(255,255,255,0.2);
+        color: white;
+    }
+
+    .btn-get-started {
+        background-color: var(--accent-green);
+        color: black;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-get-started:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(204, 255, 0, 0.2);
+        color: black;
+    }
+
+    .features-list {
+        display: flex;
+        gap: 30px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .feature-item i {
+        color: var(--accent-green);
+    }
+
+    .hero-visual {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    /* Hero Image styling */
+    .hero-image-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        height: 600px;
+        border-radius: 30px;
+        background: linear-gradient(145deg, #1f2937, #111827);
+        padding: 10px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .main-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        filter: contrast(1.1) brightness(0.9);
+    }
+
+    /* Floating Cards styling */
+    .floating-card {
+        position: absolute;
+        background: rgba(17, 24, 39, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 15px 20px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        animation: float 6s ease-in-out infinite;
+        z-index: 10;
+    }
+
+    .f-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: var(--accent-green);
+    }
+
+    .f-title {
+        color: white;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .f-sub {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
+
+    .f-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+    }
+
+    .float-top-right {
+        top: 40px;
+        right: -30px;
+        animation-delay: 0s;
+    }
+
+    .float-bottom-left {
+        bottom: 80px;
+        left: -40px;
+        animation-delay: 2s;
+    }
+
+    .float-bottom-right {
+        bottom: 20px;
+        right: -20px;
+        animation-delay: 4s;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .mockup-header {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    .mockup-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .mockup-path {
+        background: #1f2937;
+        padding: 5px 15px;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: #9ca3af;
+        margin-left: 10px;
+    }
+
+    .mockup-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 15px;
+    }
+
+    .m-card {
+        background: #1f2937;
+        border: 1px solid #374151;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .m-title {
+        font-size: 0.7rem;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .m-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+    }
+
+    .m-trend {
+        font-size: 0.9rem;
+        color: var(--accent-green);
+    }
+
+    .m-sub {
+        font-size: 0.8rem;
+        color: #6b7280;
+    }
+
+    .m-chart-card {
+        grid-row: span 2;
+    }
+
+    .m-progress-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+    
+    .m-progress-label {
+        width: 60px;
+        font-size: 0.8rem;
+        color: #9ca3af;
+    }
+    
+    .m-progress-bar-container {
+        flex: 1;
+        height: 6px;
+        background: #374151;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .m-progress-bar {
+        height: 100%;
+        background: var(--accent-green);
+    }
+
+    .m-progress-val {
+        font-size: 0.8rem;
+        color: white;
+    }
+
+    @media (max-width: 992px) {
+        .hero-section {
+            flex-direction: column;
+            text-align: center;
+        }
+        .hero-content {
+            margin: 0 auto;
+        }
+        .hero-buttons {
+            justify-content: center;
+        }
+        .features-list {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="badge-pill">
+            <div class="dot"></div>
+            FITNESS MANAGEMENT SYSTEM • V1.0
+        </div>
+        
+        <h1 class="hero-title">
+            Your Fitness<br>
+            Journey<br>
+            <span class="highlight">Starts Here.</span>
+        </h1>
+        
+        <p class="hero-desc">
+            Track workouts, manage your progress, and achieve your fitness goals with a smart and simple system — built on Flask, SQLite and a clean REST API.
+        </p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn-get-started">Giriş Yap <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="features-list">
+            <div class="feature-item">
+                <i class="fas fa-check"></i> Python Tabanlı
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check"></i> Mobil Uyumlu
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check"></i> Hızlı ve Güvenilir
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero-visual">
+        <div class="hero-image-wrapper">
+            <img src="{{ url_for('static', filename='images/gym_hero.jpg') }}" alt="Gym Coach" class="main-hero-image">
+            
+            <!-- Floating Elements -->
+            <div class="floating-card float-top-right">
+                <div class="f-icon"><i class="fas fa-medal"></i></div>
+                <div>
+                    <div class="f-title">Uzman Kadro</div>
+                    <div class="f-sub">Profesyonel Eğitmenler</div>
+                </div>
+            </div>
+            
+            <div class="floating-card float-bottom-left">
+                <div class="f-icon" style="color: #ff8a65;"><i class="fas fa-dumbbell"></i></div>
+                <div>
+                    <div class="f-title">Modern Ekipman</div>
+                    <div class="f-sub">+200 İstasyon</div>
+                </div>
+            </div>
+            
+            <div class="floating-card float-bottom-right">
+                <div class="f-value">100%</div>
+                <div class="f-sub">Müşteri Memnuniyeti</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

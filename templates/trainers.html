@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Antrenör Listesi</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ url_for('add_trainer') }}" class="btn btn-sm btn-outline-primary">
+            <i class="fas fa-plus"></i> Yeni Antrenör Ekle
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    {% for trainer in trainers %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-tie text-primary me-2"></i> {{ trainer.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ trainer.specialty }}</h6>
+                <p class="card-text">
+                    <strong><i class="fas fa-phone"></i></strong> {{ trainer.phone }}<br>
+                    <strong><i class="fas fa-envelope"></i></strong> {{ trainer.email }}
+                </p>
+                <div class="text-end">
+                    <a href="{{ url_for('delete_trainer', id=trainer.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                        <i class="fas fa-trash"></i> Sil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

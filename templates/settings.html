@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-4 border-bottom">
+    <h1 class="h2">Ayarlar</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action active"><i class="fas fa-user me-2"></i> Profil</a>
+            <a href="#" class="list-group-item list-group-item-action"><i class="fas fa-bell me-2"></i> Bildirim Tercihleri</a>
+            <a href="#" class="list-group-item list-group-item-action"><i class="fas fa-lock me-2"></i> Güvenlik & Şifre</a>
+            <a href="#" class="list-group-item list-group-item-action"><i class="fas fa-paint-brush me-2"></i> Görünüm</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card custom-card p-4">
+            <h4 class="mb-4">Profil Ayarları</h4>
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ad Soyad</label>
+                        <input type="text" class="form-control" value="Yönetici">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" value="admin@gymfit.com">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hakkında</label>
+                    <textarea class="form-control" rows="3">GymFit Sistem Yöneticisi</textarea>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="alert('Ayarlar kaydedildi (Simülasyon)')">Kaydet</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

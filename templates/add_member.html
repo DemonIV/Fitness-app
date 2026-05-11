@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Yeni Üye Kaydı</h1>
+</div>
+
+<div class="card col-md-8 offset-md-2">
+    <div class="card-body">
+        <form action="{{ url_for('add_member') }}" method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">Ad Soyad</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label">Telefon</label>
+                    <input type="text" class="form-control" id="phone" name="phone">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="gender" class="form-label">Cinsiyet</label>
+                    <select class="form-select" id="gender" name="gender">
+                        <option value="Erkek">Erkek</option>
+                        <option value="Kadın">Kadın</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="birth_date" class="form-label">Doğum Tarihi</label>
+                    <input type="date" class="form-control" id="birth_date" name="birth_date">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="package_id" class="form-label">Üyelik Paketi</label>
+                    <select class="form-select" id="package_id" name="package_id" required>
+                        <option value="">Seçiniz...</option>
+                        {% for package in packages %}
+                        <option value="{{ package.id }}">{{ package.name }} - {{ package.price }} ₺</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="trainer_id" class="form-label">Antrenör (Opsiyonel)</label>
+                <select class="form-select" id="trainer_id" name="trainer_id">
+                    <option value="">Antrenörsüz</option>
+                    {% for trainer in trainers %}
+                    <option value="{{ trainer.id }}">{{ trainer.name }} ({{ trainer.specialty }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a href="{{ url_for('list_members') }}" class="btn btn-outline-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

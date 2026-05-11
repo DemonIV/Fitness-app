@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">{{ category_name }} Dashboard</h1>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-primary">Geri Dön</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card custom-card p-4 mb-4">
+            <h4>{{ category_name }} İstatistikleri</h4>
+            <div style="height: 300px;">
+                <canvas id="categoryActivityChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card custom-card p-4 text-center text-white" style="background: linear-gradient(135deg, #20b2aa, #138a84);">
+                    <h5>Haftalık Hedef</h5>
+                    <h2 class="display-4 fw-bold">80%</h2>
+                    <p>Tamamlandı</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card custom-card p-4 text-center text-white" style="background: linear-gradient(135deg, #ff8a65, #e64a19);">
+                    <h5>Yakılan Kalori</h5>
+                    <h2 class="display-4 fw-bold">3200</h2>
+                    <p>Kcal (Bu Hafta)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card custom-card p-4">
+            <h5 class="mb-4">Önerilen {{ category_name }} Egzersizleri</h5>
+            
+            <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                <div class="bg-light rounded p-3 me-3"><i class="fas fa-play text-primary"></i></div>
+                <div>
+                    <h6 class="mb-1">Başlangıç Seviyesi</h6>
+                    <small class="text-muted">15 Dk • 120 Kcal</small>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                <div class="bg-light rounded p-3 me-3"><i class="fas fa-play text-warning"></i></div>
+                <div>
+                    <h6 class="mb-1">Orta Seviye</h6>
+                    <small class="text-muted">30 Dk • 250 Kcal</small>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <div class="bg-light rounded p-3 me-3"><i class="fas fa-play text-danger"></i></div>
+                <div>
+                    <h6 class="mb-1">İleri Seviye</h6>
+                    <small class="text-muted">45 Dk • 400 Kcal</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    Chart.defaults.font.family = "'Inter', 'Segoe UI', sans-serif";
+    
+    const ctx = document.getElementById('categoryActivityChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+            datasets: [{
+                label: 'Aktif Süre (Dk)',
+                data: [30, 45, 0, 60, 40, 90, 20],
+                borderColor: '#20b2aa',
+                backgroundColor: 'rgba(32, 178, 170, 0.2)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}

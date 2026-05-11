@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Üye Listesi</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ url_for('add_member') }}" class="btn btn-sm btn-outline-primary">
+            <i class="fas fa-plus"></i> Yeni Üye Ekle
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Email</th>
+                        <th>Telefon</th>
+                        <th>Paket</th>
+                        <th>Antrenör</th>
+                        <th>Katılım Tarihi</th>
+                        <th>Bitiş Tarihi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in members %}
+                    <tr>
+                        <td>{{ member.id }}</td>
+                        <td>{{ member.name }}</td>
+                        <td>{{ member.email }}</td>
+                        <td>{{ member.phone }}</td>
+                        <td><span class="badge bg-info">{{ member.package_name }}</span></td>
+                        <td>{{ member.trainer_name or 'Hoca Yok' }}</td>
+                        <td>{{ member.join_date }}</td>
+                        <td>
+                            {% if member.end_date %}
+                                <span class="badge bg-info text-dark">{{ member.end_date }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Bilinmiyor</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('member_dashboard', id=member.id) }}" class="btn btn-sm btn-info text-white" title="Dashboard">
+                                <i class="fas fa-chart-pie"></i>
+                            </a>
+                            <a href="{{ url_for('edit_member', id=member.id) }}" class="btn btn-sm btn-warning text-white" title="Düzenle">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{{ url_for('delete_member', id=member.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">Kayıtlı üye bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

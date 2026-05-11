@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Category Hero Cards */
+    .category-hero-card {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        height: 250px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: block;
+        text-decoration: none;
+    }
+    
+    .category-hero-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .category-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .category-hero-card:hover .category-bg {
+        transform: scale(1.05);
+    }
+    
+    .category-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 25px;
+    }
+    
+    .category-title {
+        color: white;
+        font-weight: 700;
+        font-size: 28px;
+        margin: 0 0 5px 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .category-subtitle {
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+    .page-header h2 {
+        font-weight: 700;
+        color: #333;
+    }
+    .page-header p {
+        color: #a0a5ba;
+        font-size: 16px;
+    }
+</style>
+
+<div class="page-header">
+    <h2>Antrenman Kategorileri</h2>
+    <p>Hedefinize uygun kategoriyi seçin ve çalışmaya başlayın.</p>
+</div>
+
+<div class="row g-4">
+    <!-- Boxing -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Boxing') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boxing" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">🥊 Boxing</h3>
+                <p class="category-subtitle"><i class="fas fa-fire"></i> Yüksek Yoğunluk • 45 Dk</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Cardio -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Cardio') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cardio" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">🏃 Cardio</h3>
+                <p class="category-subtitle"><i class="fas fa-heartbeat"></i> Dayanıklılık • 30 Dk</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Stretch -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Stretch') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1552286450-4a669f880062?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stretch" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">🧘 Stretch</h3>
+                <p class="category-subtitle"><i class="fas fa-leaf"></i> Esneklik • 15 Dk</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Gym -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Gym') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gym" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">🏋️ Gym</h3>
+                <p class="category-subtitle"><i class="fas fa-dumbbell"></i> Güç • 60 Dk</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Upper Body -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Upper Body') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Upper Body" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">💪 Upper Body</h3>
+                <p class="category-subtitle"><i class="fas fa-fist-raised"></i> Kas İnşası • 40 Dk</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Yoga -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('category_dashboard', name='Yoga') }}" class="category-hero-card">
+            <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yoga" class="category-bg">
+            <div class="category-overlay">
+                <h3 class="category-title">🤸 Yoga</h3>
+                <p class="category-subtitle"><i class="fas fa-om"></i> Denge ve Odak • 45 Dk</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Yeni İstatistik Bölümü -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card custom-card p-4" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white;">
+            <div class="row text-center">
+                <div class="col-md-6 border-end border-secondary">
+                    <h5 class="text-uppercase" style="letter-spacing: 2px; color: #94a3b8; font-size: 14px;">Aktif Üyeler</h5>
+                    <h1 class="display-3 fw-bold" style="color: #20b2aa;">{{ stats.total_members }}</h1>
+                    <p class="mb-0" style="color: #cbd5e1;">Şu anda salonda eğitim gören üyelerimiz</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-uppercase" style="letter-spacing: 2px; color: #94a3b8; font-size: 14px;">Aktif Antrenörler</h5>
+                    <h1 class="display-3 fw-bold" style="color: #ff8a65;">{{ stats.total_trainers }}</h1>
+                    <p class="mb-0" style="color: #cbd5e1;">Alanında uzman eğitmen kadromuz</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Kalori Açığı Hesaplayıcı -->
+<div class="row mt-5 mb-4">
+    <div class="col-12">
+        <div class="card custom-card p-4" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border-radius: 20px;">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div style="background: linear-gradient(135deg, #ccff00, #84cc16); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-fire" style="color: black; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold">Günlük Kalori Açığı Hesaplayıcı</h4>
+                    <p class="mb-0" style="color: #94a3b8; font-size: 0.85rem;">Mifflin-St Jeor formülü ile TDEE ve kalori açığınızı hesaplayın</p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- Sol: Form -->
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Cinsiyet</label>
+                            <select id="cal-gender" class="form-select" style="background: #0f172a; border: 1px solid #334155; color: white;" onchange="calculateCalories()">
+                                <option value="male">Erkek</option>
+                                <option value="female">Kadın</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Yaş</label>
+                            <input type="number" id="cal-age" class="form-control" placeholder="25" min="10" max="100"
+                                style="background: #0f172a; border: 1px solid #334155; color: white;" oninput="calculateCalories()">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Boy (cm)</label>
+                            <input type="number" id="cal-height" class="form-control" placeholder="175" min="100" max="250"
+                                style="background: #0f172a; border: 1px solid #334155; color: white;" oninput="calculateCalories()">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Kilo (kg)</label>
+                            <input type="number" id="cal-weight" class="form-control" placeholder="75" min="30" max="300"
+                                style="background: #0f172a; border: 1px solid #334155; color: white;" oninput="calculateCalories()">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Hareket Seviyesi</label>
+                            <select id="cal-activity" class="form-select" style="background: #0f172a; border: 1px solid #334155; color: white;" onchange="calculateCalories()">
+                                <option value="1.2">Hareketsiz (Masa başı iş)</option>
+                                <option value="1.375">Hafif Hareketli (1-3 gün/hafta)</option>
+                                <option value="1.55" selected>Orta Hareketli (3-5 gün/hafta)</option>
+                                <option value="1.725">Çok Hareketli (6-7 gün/hafta)</option>
+                                <option value="1.9">Aşırı Hareketli (Sporcu)</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" style="color: #94a3b8; font-size: 0.85rem;">Günlük Alınan Kalori (kcal)</label>
+                            <input type="number" id="cal-intake" class="form-control" placeholder="2000" min="500" max="10000"
+                                style="background: #0f172a; border: 1px solid #334155; color: white;" oninput="calculateCalories()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Sonuçlar -->
+                <div class="col-lg-5">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid #334155; border-radius: 16px; padding: 25px; height: 100%;">
+                        <h6 style="color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem; margin-bottom: 20px;">Hesaplama Sonuçları</h6>
+                        
+                        <div class="mb-3">
+                            <div style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 4px;">Bazal Metabolizma (BMR)</div>
+                            <div id="res-bmr" style="font-size: 1.6rem; font-weight: 700; color: white;">— <span style="font-size: 0.9rem; font-weight: 400; color: #94a3b8;">kcal</span></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 4px;">Günlük Harcama (TDEE)</div>
+                            <div id="res-tdee" style="font-size: 1.6rem; font-weight: 700; color: #60a5fa;">— <span style="font-size: 0.9rem; font-weight: 400; color: #94a3b8;">kcal</span></div>
+                        </div>
+
+                        <hr style="border-color: #334155;">
+
+                        <div class="mb-3">
+                            <div style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 4px;">Kalori Farkı</div>
+                            <div id="res-deficit" style="font-size: 2rem; font-weight: 800; color: #ccff00;">—</div>
+                            <div id="res-comment" style="color: #94a3b8; font-size: 0.8rem; margin-top: 5px;">Değerleri doldurduğunuzda sonuç burada çıkacak.</div>
+                        </div>
+
+                        <div id="res-monthly" style="background: rgba(204,255,0,0.05); border: 1px solid rgba(204,255,0,0.2); border-radius: 10px; padding: 12px; display: none;">
+                            <div style="color: #94a3b8; font-size: 0.75rem;">Tahmini Aylık Değişim</div>
+                            <div id="res-monthly-val" style="font-size: 1.1rem; font-weight: 700; color: #ccff00;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function calculateCalories() {
+    const gender = document.getElementById('cal-gender').value;
+    const age = parseFloat(document.getElementById('cal-age').value);
+    const height = parseFloat(document.getElementById('cal-height').value);
+    const weight = parseFloat(document.getElementById('cal-weight').value);
+    const activity = parseFloat(document.getElementById('cal-activity').value);
+    const intake = parseFloat(document.getElementById('cal-intake').value);
+
+    if (!age || !height || !weight) return;
+
+    // Mifflin-St Jeor Formülü
+    let bmr;
+    if (gender === 'male') {
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+    } else {
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+    }
+
+    const tdee = Math.round(bmr * activity);
+    const bmrRounded = Math.round(bmr);
+
+    document.getElementById('res-bmr').innerHTML = `${bmrRounded.toLocaleString('tr-TR')} <span style="font-size:0.9rem; font-weight:400; color:#94a3b8;">kcal</span>`;
+    document.getElementById('res-tdee').innerHTML = `${tdee.toLocaleString('tr-TR')} <span style="font-size:0.9rem; font-weight:400; color:#94a3b8;">kcal</span>`;
+
+    if (!intake) {
+        document.getElementById('res-deficit').textContent = '—';
+        document.getElementById('res-comment').textContent = 'Günlük alınan kaloriyi de girin.';
+        document.getElementById('res-monthly').style.display = 'none';
+        return;
+    }
+
+    const diff = Math.round(tdee - intake);
+    const deficitEl = document.getElementById('res-deficit');
+    const commentEl = document.getElementById('res-comment');
+    const monthlyEl = document.getElementById('res-monthly');
+    const monthlyValEl = document.getElementById('res-monthly-val');
+
+    if (diff > 0) {
+        // Kalori açığı → kilo kayıp
+        deficitEl.style.color = '#4ade80';
+        deficitEl.innerHTML = `<i class="fas fa-arrow-down me-1"></i>${diff.toLocaleString('tr-TR')} kcal <span style="font-size:0.9rem; font-weight:400;">açık</span>`;
+        commentEl.textContent = 'Harika! Kalori açığı veriyorsunuz. Yağ yakma modundasınız.';
+        const monthlyKg = ((diff * 30) / 7700).toFixed(1);
+        monthlyValEl.textContent = `Tahminen ~${monthlyKg} kg yağ yakılabilir`;
+        monthlyEl.style.display = 'block';
+        monthlyEl.style.borderColor = 'rgba(74,222,128,0.3)';
+        monthlyEl.style.background = 'rgba(74,222,128,0.05)';
+        monthlyValEl.style.color = '#4ade80';
+    } else if (diff < 0) {
+        // Kalori fazlası → kilo alım
+        const surplus = Math.abs(diff);
+        deficitEl.style.color = '#f87171';
+        deficitEl.innerHTML = `<i class="fas fa-arrow-up me-1"></i>${surplus.toLocaleString('tr-TR')} kcal <span style="font-size:0.9rem; font-weight:400;">fazla</span>`;
+        commentEl.textContent = 'Harcadığınızdan fazla kalori alıyorsunuz. Kilo alabilirsiniz.';
+        const monthlyKg = ((surplus * 30) / 7700).toFixed(1);
+        monthlyValEl.textContent = `Tahminen ~${monthlyKg} kg kilo alınabilir`;
+        monthlyEl.style.display = 'block';
+        monthlyEl.style.borderColor = 'rgba(248,113,113,0.3)';
+        monthlyEl.style.background = 'rgba(248,113,113,0.05)';
+        monthlyValEl.style.color = '#f87171';
+    } else {
+        deficitEl.style.color = '#facc15';
+        deficitEl.textContent = '0 kcal (Denge)';
+        commentEl.textContent = 'Harcadığınız ve aldığınız kalori eşit. Kilonuzu koruyorsunuz.';
+        monthlyEl.style.display = 'none';
+    }
+}
+</script>
+
+{% endblock %}

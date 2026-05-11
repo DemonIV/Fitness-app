@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-4 border-bottom">
+    <h1 class="h2">Bildirimler</h1>
+    <button class="btn btn-sm btn-outline-secondary">Tümünü Okundu İşaretle</button>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3" aria-current="true">
+                <i class="fas fa-user-plus text-primary fs-4 mt-1"></i>
+                <div class="d-flex gap-2 w-100 justify-content-between">
+                    <div>
+                        <h6 class="mb-0">Yeni Üye Kaydı</h6>
+                        <p class="mb-0 opacity-75">Ahmet Yılmaz sisteme yeni üye olarak eklendi.</p>
+                    </div>
+                    <small class="opacity-50 text-nowrap">10 dk önce</small>
+                </div>
+            </a>
+            
+            <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3" aria-current="true">
+                <i class="fas fa-money-bill-wave text-success fs-4 mt-1"></i>
+                <div class="d-flex gap-2 w-100 justify-content-between">
+                    <div>
+                        <h6 class="mb-0">Ödeme Alındı</h6>
+                        <p class="mb-0 opacity-75">Ayşe Kaya'dan 1350 TL tutarında ödeme alındı.</p>
+                    </div>
+                    <small class="opacity-50 text-nowrap">2 saat önce</small>
+                </div>
+            </a>
+            
+            <a href="#" class="list-group-item list-group-item-action d-flex gap-3 py-3" aria-current="true">
+                <i class="fas fa-exclamation-triangle text-warning fs-4 mt-1"></i>
+                <div class="d-flex gap-2 w-100 justify-content-between">
+                    <div>
+                        <h6 class="mb-0">Sistem Uyarısı</h6>
+                        <p class="mb-0 opacity-75">Sunucu bakımı bu gece 03:00'te yapılacaktır.</p>
+                    </div>
+                    <small class="opacity-50 text-nowrap">1 gün önce</small>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

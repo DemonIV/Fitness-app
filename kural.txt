@@ -1,0 +1,223 @@
+PROGRAMLAMAYA GİRİŞ II
+Dönem Sonu Proje Ödevi
+Yazılım Mühendisliği — 1. Sınıf
+Ders Kodu	YZM102 / MYAZ104
+Ödev Türü	Bireysel Dönem Sonu Projesi
+Teslim Tarihi	13 Mayıs 2026
+Toplam Puan	100 Puan
+1. Proje Genel Tanımı
+Bu proje, Programlamaya Giriş II dersi kapsamında öğrenilen Python programlama dili konularının gerçek bir yazılım geliştirme senaryosuna uygulanmasını amaçlamaktadır.
+Öğrencilerden Python ile çalışan bir back-end (Flask), bir SQLite veritabanı ve bir web tabanlı ön yüz (HTML/CSS/JS) içeren tam işlevsel bir otomasyon uygulaması geliştirmeleri beklenmektedir.
+Önemli Kurallar
+Proje bireysel olarak yapılacaktır; grup çalışması kabul edilmez.
+Front-end tasarımı için yapay zekâ araçları veya hazır Bootstrap temaları kullanılabilir.
+Back-end kodunun tamamı öğrenci tarafından yazılmış olmalıdır.
+Yapay zekâ aracıyla oluşturulan kodlar ayırt edilemez hâle getirilmemelidir; geliştirilen kodun savunması yapılacaktır.
+2. Uygulama Konusu
+Aşağıdaki listeden bir uygulama konusu seçebilir ya da özgün bir konu belirleyebilirsiniz. 
+2.1 Önerilen Uygulama Konuları
+#	Konu	Örnek Tablolar
+1	Kütüphane Yönetim Sistemi	Kitap, Üye, Ödünç İşlemi
+2	Öğrenci Not Takip Sistemi	Öğrenci, Ders, Not
+3	Etkinlik & Rezervasyon Sistemi	Etkinlik, Katılımcı, Rezervasyon
+4	Stok ve Envanter Takibi	Ürün, Kategori, Stok Hareketi
+5	Klinik / Randevu Yönetimi	Hasta, Doktor, Randevu
+6	Küçük Otel Yönetimi	Oda, Misafir, Rezervasyon
+7	Spor Salonu Üyelik Sistemi	Üye, Antrenör, Paket / Ödeme
+8	Restoran / Kafe Sipariş Sistemi	Ürün Menüsü, Sipariş, Masa
+✎	Özgün Konu	En az 3 ilişkili tablo içermeli
+3. Teknik Gereksinimler
+Projenizin aşağıdaki teknik kriterleri karşılaması zorunludur:
+3.1 Back-End (Python / Flask)
+•	Python 3.x kullanılacaktır.
+•	Web framework olarak Flask kullanılacaktır.
+•	Veritabanı bağlantısı için sqlite3 modülü kullanılacaktır (ORM kullanımı isteğe bağlıdır).
+•	RESTful yönlendirme yapısı oluşturulacaktır (GET, POST, PUT/PATCH, DELETE).
+•	Hata yönetimi için try/except (istisna yönetimi) kullanılacaktır.
+•	Fonksiyonlar amaca yönelik biçimde tanımlanacak ve her fonksiyona açıklayıcı yorum satırı eklenecektir.
+3.2 Veritabanı (SQLite3)
+•	En az 3 adet tablo ve bu tablolar arasında ilişki (foreign key) bulunmalıdır.
+•	Her tabloda birincil anahtar (PRIMARY KEY) kullanılmalıdır.
+•	CRUD (Create, Read, Update, Delete) işlemlerinin tümü desteklenmelidir.
+•	Veritabanı yönetimi için DB Browser for SQLite kullanılabilir.
+3.3 Front-End (HTML / CSS / JS)
+•	Tüm CRUD işlemleri için kullanıcı arayüzü sağlanmalıdır (form, liste, düzenleme ekranı vb.).
+•	Tasarım için Bootstrap veya yapay zekâ aracı kullanılabilir — kaynak belirtilmelidir.
+•	Sayfa tamamen statik olabileceği gibi, JSON API üzerinden dinamik olarak da çalışabilir.
+•	Kullanıcı dostu ve sezgisel bir arayüz hedeflenmelidir.
+3.4 Python Konuları ile Uyum
+Projede ders boyunca işlenen aşağıdaki konuların en az 8 tanesinin uygulanması beklenmektedir:
+Konu	Kullanım Bağlamı (Örnek)
+Değişkenler & Veri Tipleri	Veri tabanı satırlarını Python nesnelerine dönüştürme
+print() & input()	Komut satırı debug / test araçları
+Koşul İfadeleri & Döngüler	Kayıt filtreleme, form doğrulama
+String Modülü	Metin işleme, arama, büyük/küçük harf düzenleme
+Fonksiyonlar	CRUD işlem fonksiyonları, yardımcı araçlar
+Listeler	Veri tabanı sorgu sonuçlarını listelerde tutma
+Demetler (Tuple)	SQL parametre geçişi, sabit yapılar
+Modüller	flask, sqlite3, os, json vb.
+Dosya İşlemleri	CSV dışa aktarma, log dosyası yazma
+Sözlükler	JSON yanıt yapıları, form verisi işleme
+Özyinelemeli Fonksiyonlar	Kategori ağacı, hiyerarşik listeleme
+İstisna Yönetimi	Veri tabanı hataları, HTTP 404/500 yönetimi
+Nesne Yönelimli Prog.	Model sınıfları (örn. Kitap, Üye, Sipariş)
+Numpy / Pandas / Matplotlib	İstatistik raporu, grafik, veri analizi
+4. Beklenen Proje Klasör Yapısı
+Projenizin aşağıdaki klasör yapısını izlemesi önerilir:
+Önerilen Klasör Yapısı
+proje_adi/
+    app.py                  # Ana Flask uygulaması
+    database.py             # Veritabanı bağlantı ve sorgu fonksiyonları
+    models.py               # OOP model sınıfları (isteğe bağlı)
+    schema.sql              # Veritabanı şema dosyası (CREATE TABLE ifadeleri)
+    data.db                 # SQLite veritabanı dosyası
+    requirements.txt        # Kullanılan Python paketleri
+    static/
+        css/                # Stil dosyaları
+        js/                 # JavaScript dosyaları
+    templates/
+        index.html          # Ana sayfa
+        [diğer HTML şablonları]
+    README.md               # Kurulum ve kullanım kılavuzu
+    rapor.pdf               # Proje raporu
+5. Değerlendirme Rubriği
+5.1 Back-End & Python Kullanımı — 35 Puan
+Kriter	Mükemmel
+(100%)	İyi 
+(70%)	Yeterli 
+(40%)	Yetersiz 
+(0%)
+Flask route yapısı ve HTTP metodları
+(5 puan)	Tüm metodlar doğru	Eksik metod var	Kısmen çalışıyor	Çalışmıyor
+Veritabanı CRUD işlemleri
+(10 puan)	Tüm CRUD eksiksiz	1 işlem eksik	2 işlem eksik	CRUD yok
+Python konu kapsamı (≥8 konu)
+(8 puan)	10+ konu entegre	8-9 konu	5-7 konu	<5 konu
+Hata yönetimi (try/except)
+(6 puan)	Tüm kritik noktalar	Çoğu yer var	Birkaç yer var	Yok
+OOP kullanımı (model sınıfları)
+(6 puan)	İyi tasarlanmış sınıf	Sınıf var ama zayıf	Kısmen var	Yok
+5.2 Veritabanı Tasarımı — 20 Puan
+Kriter	Maks.	5	4	3	2	0-1
+En az 3 tablo ve aralarında foreign key ilişkisi	8					
+Veri bütünlüğü (NOT NULL, UNIQUE, PRIMARY KEY kullanımı)	5					
+Anlamlı örnek veriler (en az 5'er kayıt / tablo)	4					
+ER diyagramı veya şema dokümantasyonu	3					
+5.3 Ön Yüz & Kullanıcı Deneyimi — 15 Puan
+Kriter	Puan	Not
+Tüm CRUD işlemleri için ekran/form mevcut	5	Eksik her işlem için -1 puan
+Responsive / mobil uyumlu tasarım	4	Bootstrap tercih edilebilir
+Kullanıcı bildirimleri (başarı/hata mesajı)	3	Flash mesajı, modal, toast vb.
+Kaynak belirtimi (kullanılan tema/araç)	3	README ya da kodda yorum ile
+5.4 Proje Raporu — 15 Puan
+•	Başlık sayfası, içindekiler, giriş, sistem tasarımı, ekran görüntüleri, sonuç bölümleri
+•	ER diyagramı veya veritabanı şeması görseli
+•	Kullanılan Python konularının listesi ve kısa açıklamaları
+•	Karşılaşılan zorluklar ve çözümler
+•	Kaynakça (kullanılan araçlar, kütüphaneler, referanslar)
+•	Raporun PDF olarak teslim edilmesi ve en az 10, en fazla 25 sayfa olması
+5.5 Sözlü Savunma & Sunum — 15 Puan
+Kriter	Puan	Açıklama
+Canlı demo (uygulama çalışır durumda)	6	Teknik sorunlar puanı etkiler
+Kod açıklaması (sorulan kodu anlayabilme)	5	Kritik değerlendirme kriteri
+Sunum akıcılığı ve zaman yönetimi	2	10-15 dakika arası
+Slayt/görsel hazırlığı	2	Zorunlu değil; bonus etki yapar
+
+Kategori	Ağırlık	Puan
+Back-End & Python Kullanımı	35%	35
+Veritabanı Tasarımı	20%	20
+Ön Yüz & Kullanıcı Deneyimi	15%	15
+Proje Raporu	15%	15
+Sözlü Savunma & Sunum	15%	15
+TOPLAM	100%	100
+6. Akademik Dürüstlük Politikası
+
+Uyarı — Bu kuralların ihlali disiplin süreci başlatabilir.
+Projeniz tamamen özgün çalışmanız olmalıdır.
+Başka öğrencinin kodunu kısmen veya tamamen kopyalamak yasaktır.
+İnternetten alınan kod parçacıkları için kaynak gösterilmesi zorunludur.
+Yapay zekâ araçları (ChatGPT, Claude, Copilot vb.) yalnızca front-end tasarımı ve genel rehberlik için kullanılabilir; back-end kodunu doğrudan yapay zekaya yazdırmak yasaktır.
+Sözlü savunmada kodunuzu açıklayamazsanız proje notu sıfırlanabilir.
+İki öğrencinin kodu anlamlı ölçüde benzer bulunursa her iki proje notu sıfırlanır.
+7. Teknik Rehber & İpuçları
+7.1 Geliştirme Ortamı Kurulumu
+Projeye başlamadan önce aşağıdaki araçları bilgisayarınıza kurun:
+•	Python 3.10+ (python.org)
+•	VS Code, Spyder, PyCharm (IDE)
+•	DB Browser for SQLite (sqlitebrowser.org) — veri tabanını görsel incelemek için
+•	Git & GitHub — sürüm kontrolü ve yedekleme için şiddetle önerilir
+7.2 Flask Hızlı Başlangıç
+Komut Satırı — Flask Kurulumu
+# Sanal ortam oluştur
+python -m venv venv
+venv\Scripts\activate       # Windows
+source venv/bin/activate    # macOS / Linux
+
+# Flask kur
+pip install flask
+pip freeze > requirements.txt
+
+# Uygulamayı çalıştır
+python app.py
+7.3 Minimal Flask + SQLite Şablonu
+app.py — Temel Şablon
+from flask import Flask, render_template, request, redirect, url_for
+import sqlite3
+
+app = Flask(__name__)
+DB = 'data.db'
+
+def get_db():
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row   # dict benzeri erişim
+    return conn
+
+@app.route('/')
+def index():
+    conn = get_db()
+    items = conn.execute('SELECT * FROM tablom').fetchall()
+    conn.close()
+    return render_template('index.html', items=items)
+
+@app.route('/ekle', methods=['POST'])
+def ekle():
+    veri = request.form['alan_adi']
+    try:
+        conn = get_db()
+        conn.execute('INSERT INTO tablom (alan) VALUES (?)', (veri,))
+        conn.commit()
+    except Exception as e:
+        print(f'Hata: {e}')   # Gerçek projede loglama yapın
+    finally:
+        conn.close()
+    return redirect(url_for('index'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
+7.4 Numpy / Pandas / Matplotlib Entegrasyonu
+Ders kapsamında Numpy, Pandas ve Matplotlib konuları da işlenecektir. Bu kütüphaneleri projenize entegre etmek için aşağıdaki fikirlerden yararlanabilirsiniz:
+•	Pandas ile veritabanı verilerini analiz ederek istatistik sayfası oluşturun (toplam, ortalama, min/max vb.).
+•	Matplotlib ile en çok ödünç alınan kitaplar, en aktif üyeler gibi veriler için grafik oluşturup PNG olarak Flask üzerinden sunun.
+•	Numpy ile sayısal hesaplamalar yapın (fiyat ortalaması, stok yüzdesi vb.).
+7.5 Faydalı Kaynaklar
+Kaynak	URL / Açıklama
+Flask Resmi Dokümantasyon	https://flask.palletsprojects.com
+SQLite3 Python Modülü	https://docs.python.org/3/library/sqlite3.html
+Bootstrap 5	https://getbootstrap.com — Ücretsiz ön yüz bileşenleri
+DB Browser for SQLite	https://sqlitebrowser.org — Görsel veritabanı yönetimi
+Pandas Dokümantasyon	https://pandas.pydata.org/docs
+Matplotlib Örnekler	https://matplotlib.org/stable/gallery
+Real Python	https://realpython.com — Flask ve Python rehberleri
+8. Teslim Formatı
+Final tesliminde aşağıdaki dosyaların tamamı eksiksiz gönderilmelidir:
+
+#	Dosya / Format	Açıklama
+1	kaynak_kodu.zip	Tüm proje dosyaları (venv klasörü dahil değil)
+2	rapor.pdf	Proje raporu, A4, PDF formatında
+3	README.md (zip içinde)	Kurulum adımları ve çalıştırma talimatları
+
+ZIP dosyasının adı: OgrenciNo_Ad_Soyad.zip formatında olmalıdır.
+Teslim platformu SAMUZEM LMS’dir.
+Teslim sonrası değişiklik kabul edilmez; son teslim tarihinize göre planlamanızı yapınız.
+
+
